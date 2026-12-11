@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Cuối Học Kỳ I – Tiếng Anh 8 (Global Success)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #15803d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #b91c1c;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 880px; margin: 0 auto; padding: 16px; }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 20px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    header p { margin: 0; font-size: 0.92rem; opacity: 0.9; }
+
+    /* Home Grid */
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .test-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .test-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.08); }
+    .test-card h3 { margin: 0 0 6px; color: #0f172a; font-size: 1.15rem; }
+    .test-card p { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .badge-new { background: #e0f2fe; color: #0369a1; }
+    .badge-done { background: var(--success-bg); color: var(--success-text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #475569; width: auto; }
+    .btn-secondary:hover { background: #334155; }
+    .btn-view { background: #059669; }
+    .btn-view:hover { background: #047857; }
+
+    /* Top Bar in Quiz */
+    .quiz-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .quiz-title-bar { font-weight: 700; font-size: 1rem; color: #1e3a8a; }
+    .progress-pill { background: #eff6ff; color: #1d4ed8; padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; }
+
+    /* Section & Question Cards */
+    .section-header {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      font-size: 0.98rem;
+      border-left: 4px solid var(--primary);
+    }
+    .audio-panel {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .audio-panel audio { width: 100%; margin-top: 8px; height: 40px; }
+    .passage-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .sign-visual {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px 18px;
+      margin: 8px 0 10px;
+      background: #fffbeb;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .sign-emoji { font-size: 2rem; line-height: 1.2; }
+    .notice-box {
+      border: 2px dashed #475569;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 8px 0 10px;
+      font-size: 0.9rem;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .q-card.correct { background: var(--success-bg); border-color: var(--success-border); }
+    .q-card.incorrect { background: var(--error-bg); border-color: var(--error-border); }
+
+    .q-text { font-weight: 600; margin-bottom: 10px; font-size: 0.96rem; white-space: pre-line; }
+    .options { display: flex; flex-direction: column; gap: 7px; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 11px;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 0.93rem;
+      transition: background 0.12s;
+    }
+    .option-label:hover { background: #f8fafc; }
+    .option-label input[type="radio"] { margin-top: 4px; accent-color: var(--primary); }
+    .option-label.opt-right { background: #bbf7d0 !important; border-color: #16a34a !important; font-weight: 600; }
+    .option-label.opt-wrong { background: #fecaca !important; border-color: #dc2626 !important; text-decoration: line-through; }
+
+    .explanation {
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      border-left: 3px solid #334155;
+    }
+
+    /* Result Summary Card (Screenshot-ready) */
+    .result-summary {
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12);
+    }
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+    .score-big { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+    .stat-row { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.92rem; font-weight: 600; }
+    .stat-ok { color: var(--success-text); }
+    .stat-bad { color: var(--error-text); }
+
+    .writing-card {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 20px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>ÔN TẬP CUỐI HỌC KỲ I – TIẾNG ANH 8</h1>
+    <p>Chương trình Global Success (Unit 1 – Unit 6) • Bộ 5 Đề Luyện Tập Tổng Hợp</p>
+  </header>
+
+  <!-- HOME VIEW -->
+  <div id="home-view">
+    <div style="background:#fff; padding:12px 16px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:14px; font-size:0.9rem;">
+      📌 <strong>Lưu ý dành cho học sinh:</strong> Mỗi đề gồm <strong>50 câu trắc nghiệm</strong> (đủ tất cả các dạng bài từ Nghe, Phát âm, Trọng âm, Biển báo, Thông báo, Sắp xếp câu, Hội thoại, Ngữ pháp – Từ vựng đến Đọc hiểu). Mỗi đề chỉ được làm <strong>01 lần duy nhất</strong>. Sau khi nộp bài, hãy chụp màn hình bảng điểm gửi cho giáo viên.
+    </div>
+    <div class="test-grid" id="test-grid"></div>
+  </div>
+
+  <!-- QUIZ / REVIEW VIEW -->
+  <div id="quiz-view" class="hidden">
+    <div class="quiz-topbar">
+      <button class="btn btn-secondary" onclick="goHome()">← Chọn đề khác</button>
+      <div class="quiz-title-bar" id="active-test-title">Đề số 1</div>
+      <div class="progress-pill" id="progress-pill">Đã chọn: 0/50</div>
+    </div>
+
+    <div id="result-banner" class="hidden"></div>
+    <div id="quiz-content"></div>
+
+    <div id="submit-area" style="margin: 24px 0 40px;">
+      <button class="btn" style="padding: 14px; font-size: 1.05rem;" onclick="submitTest()">NỘP BÀI VÀ XEM GIẢI THÍCH CHI TIẾT</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "eng8_hk1_decuong_v1";
+
+const TESTS = [
+  // ==================== ĐỀ 1 ====================
+  {
+    id: 1,
+    title: "Đề số 1",
+    subtitle: "Trọng tâm Unit 1: Leisure Time & Tổng hợp kiến thức HK1",
+    audioFile: "de1.wav",
+    audioTitle: "Exercise 1: Leisure time (Nghe và chọn đáp án đúng A, B hoặc C. Mỗi đoạn nghe 2 lần)",
+    transcript: "Woman: What do you like doing in your free time, Nam?\nMan: I'm keen on snowboarding. I love to try new sports at the resort every winter.\nWoman: Really? I detest staying at home alone. I prefer going outdoors with friends.\nMan: Me too. We can go together next Saturday if the weather is fine.\nWoman: Great! I will bring my bracelet kit and a puzzle for the trip.",
+    writingPrompt: "Write a paragraph (50–60 words) about your favourite leisure activity.\n• What activity do you enjoy in your free time?\n• How often do you do it? Who do you do it with?\n• Why do you like it?",
+    writingSample: "My favourite leisure activity is reading books. I usually read books in my free time, especially in the evening. I often read with my sister because we enjoy discussing interesting stories. Reading helps me relax after school. It also improves my vocabulary and knowledge. I think reading is a useful and enjoyable hobby.",
+    sections: [
+      {
+        name: "I. LISTENING (5 câu)",
+        isListening: true,
+        questions: [
+          { q: "1. What is Nam keen on?", opts: ["A. snowboarding", "B. painting", "C. cooking"], ans: 0, exp: "Trong bài nghe, Nam nói: 'I'm keen on snowboarding.'" },
+          { q: "2. Where does Nam like to try new sports?", opts: ["A. at the resort", "B. at the market", "C. in the classroom"], ans: 0, exp: "Nam nói: 'I love to try new sports at the resort every winter.'" },
+          { q: "3. What does Lan detest?", opts: ["A. going outdoors", "B. playing puzzles", "C. staying at home alone"], ans: 2, exp: "Bạn nữ nói: 'I detest staying at home alone.'" },
+          { q: "4. When will they go out together?", opts: ["A. next Saturday", "B. next Monday", "C. last Sunday"], ans: 0, exp: "Nam hẹn: 'We can go together next Saturday if the weather is fine.'" },
+          { q: "5. What will Lan bring for the trip?", opts: ["A. a bracelet kit and a puzzle", "B. a snowboard and a helmet", "C. a camera and a map"], ans: 0, exp: "Bạn nữ nói: 'I will bring my bracelet kit and a puzzle for the trip.'" }
+        ]
+      },
+      {
+        name: "II. PRONUNCIATION (4 câu) – Chọn từ có phần gạch chân/đuôi phát âm khác",
+        questions: [
+          { q: "6. Choose the word whose -ed ending is pronounced differently:", opts: ["A. cooked", "B. washed", "C. helped", "D. played"], ans: 3, exp: "played phát âm đuôi /d/; cooked, washed, helped phát âm đuôi /t/." },
+          { q: "7. Choose the word whose -ed ending is pronounced differently:", opts: ["A. started", "B. wanted", "C. needed", "D. stopped"], ans: 3, exp: "stopped phát âm đuôi /t/; started, wanted, needed phát âm đuôi /ɪd/." },
+          { q: "8. Choose the word whose -s ending is pronounced differently:", opts: ["A. books", "B. dogs", "C. cats", "D. maps"], ans: 1, exp: "dogs phát âm đuôi /z/; books, cats, maps phát âm đuôi /s/." },
+          { q: "9. Choose the word whose -s/-es ending is pronounced differently:", opts: ["A. washes", "B. cooks", "C. watches", "D. misses"], ans: 1, exp: "cooks phát âm đuôi /s/; washes, watches, misses phát âm đuôi /ɪz/." }
+        ]
+      },
+      {
+        name: "III. WORD STRESS (2 câu) – Chọn từ có trọng âm khác",
+        questions: [
+          { q: "10. Choose the word with a different stress pattern:", opts: ["A. fancy", "B. puzzle", "C. detest", "D. bracelet"], ans: 2, exp: "detest nhấn âm 2 (/dɪˈtest/); fancy, puzzle, bracelet nhấn âm 1." },
+          { q: "11. Choose the word with a different stress pattern:", opts: ["A. balance", "B. message", "C. prefer", "D. crazy"], ans: 2, exp: "prefer nhấn âm 2 (/prɪˈfɜːr/); balance, message, crazy nhấn âm 1." }
+        ]
+      },
+      {
+        name: "IV. SIGNS & NOTICES (4 câu) – Biển báo và Thông báo",
+        questions: [
+          { q: "12. What does this sign mean?", sign: { icon: "🏂", text: "SNOWBOARDING ZONE" }, opts: ["A. A snowboarding area for visitors.", "B. A swimming pool for children.", "C. A bus stop for tourists."], ans: 0, exp: "Biển báo khu vực trượt tuyết dành cho du khách (snowboarding area)." },
+          { q: "13. What does this sign mean?", sign: { icon: "✂️🧶", text: "DIY CRAFT CORNER" }, opts: ["A. A place for do-it-yourself activities.", "B. A barber shop for men.", "C. A bakery with fresh bread."], ans: 0, exp: "DIY (Do-It-Yourself): nơi dành cho các hoạt động tự làm đồ thủ công." },
+          { q: "14. Read the notice and choose the best answer:\nWhat must members do by Friday?", notice: "SNOWBOARDING CLUB TRIP\nClub members will go snowboarding at a mountain resort next Saturday. The bus leaves the school gate at 6 a.m.\nReminder: Please pay the trip fee to your teacher by Friday.", opts: ["A. bring a snowboard from home", "B. cancel the trip", "C. pay the trip fee"], ans: 2, exp: "Thông báo nhắc: 'Please pay the trip fee to your teacher by Friday.'" },
+          { q: "15. Read the notice and choose the best answer:\nWhat will students make at the workshop?", notice: "DIY WORKSHOP\nStudents will make wooden bracelets and paper origami at the craft room on Wednesday afternoon.\nGood to know: All tools and materials will be provided.", opts: ["A. cakes and soup", "B. bracelets and origami", "C. bicycles and cars"], ans: 1, exp: "Học sinh sẽ làm vòng tay gỗ và gấp giấy origami (wooden bracelets and paper origami)." }
+        ]
+      },
+      {
+        name: "V. ORDERING & DIALOGUE (7 câu) – Sắp xếp câu và Hoàn thành hội thoại",
+        questions: [
+          { q: "16. Put the sentences in the correct order:\na. Yes, I'd love to. Thanks for inviting me!\nb. Hi, Nam. What do you like doing in your free time?\nc. I'm keen on snowboarding, and I love trying new sports.\nd. Would you like to come with me next Saturday?", opts: ["A. b - c - d - a", "B. b - d - c - a", "C. b - d - a - c", "D. c - a - d - b"], ans: 0, exp: "Trình tự hội thoại hợp lý: Hỏi sở thích (b) → Trả lời thích trượt tuyết (c) → Mời đi cùng (d) → Đồng ý lời mời (a)." },
+          { q: "17. Put the sentences in the correct order:\na. I'm thinking about going to the mountains this weekend.\nb. Do you enjoy trekking in the mountains?\nc. Yes, I do. I prefer going outdoors to staying at home.\nd. Great! Let's pack our bags tonight.", opts: ["A. d - c - b - a", "B. c - a - b - d", "C. a - b - c - d", "D. a - c - d - b"], ans: 2, exp: "Nêu dự định đi núi (a) → Hỏi bạn có thích leo núi không (b) → Đồng ý (c) → Chốt chuẩn bị đồ (d)." },
+          { q: "18. Put the sentences in the correct order:\na. If it rains tomorrow, we will stay at home.\nb. We will watch a film together.\nc. It is worth planning our weekend carefully.\nd. Otherwise, we will go to the park.", opts: ["A. c - b - a - d", "B. c - d - a - b", "C. c - a - b - d", "D. a - b - c - d"], ans: 2, exp: "Câu mở đầu khái quát (c) → Giả định nếu trời mưa (a) → Làm gì ở nhà (b) → Ngược lại thì đi công viên (d)." },
+          { q: "19. Put the sentences in the correct order:\na. It will be held at my house next Sunday.\nb. Dear Mai, I'm writing to invite you to my birthday party.\nc. Hope to see you there!\nd. Please bring your camera and some snacks.", opts: ["A. a - d - b - c", "B. c - a - b - d", "C. a - b - c - d", "D. b - a - d - c"], ans: 3, exp: "Lời chào & mục đích thư mời (b) → Thời gian địa điểm (a) → Dặn dò mang đồ (d) → Lời kết thư (c)." },
+          { q: "20. A: What do you like doing in your free time?\nB: ________", opts: ["A. I detest going to the dentist.", "B. I have a sore throat today.", "C. I'm keen on playing badminton."], ans: 2, exp: "Hỏi về sở thích lúc rảnh rỗi → trả lời 'I'm keen on playing badminton' (Mình thích chơi cầu lông)." },
+          { q: "21. A: Would you like to join our snowboarding club?\nB: ________", opts: ["A. No, I'm not interested in music.", "B. Yes, I'd love to. Thanks for inviting me.", "C. Yes, I usually cook dinner at home."], ans: 1, exp: "Đáp lại lời mời 'Would you like to...' một cách lịch sự: 'Yes, I'd love to. Thanks for inviting me.'" },
+          { q: "22. A: Do you know how to make origami?\nB: ________", opts: ["A. Yes, I'm good at harvesting rice.", "B. No, I don't like stress.", "C. Yes, I can fold paper into animals."], ans: 2, exp: "Origami là nghệ thuật gấp giấy → 'Yes, I can fold paper into animals.'" }
+        ]
+      },
+      {
+        name: "VI. VOCABULARY & GRAMMAR (20 câu) – Từ vựng và Ngữ pháp",
+        questions: [
+          { q: "23. He is ________ to playing computer games. He plays them every night.", opts: ["A. addict", "B. addicted", "C. addiction", "D. addictive"], ans: 1, exp: "Cấu trúc: be addicted to + V-ing/N (nghiện làm gì)." },
+          { q: "24. Tom is a big ________ of horror movies.", opts: ["A. fancy", "B. fond", "C. keen", "D. fan"], ans: 3, exp: "a big fan of sth: người hâm mộ cuồng nhiệt của cái gì." },
+          { q: "25. My sister is ________ of cooking. She cooks every weekend.", opts: ["A. keen", "B. fancy", "C. fond", "D. crazy"], ans: 2, exp: "be fond of + V-ing: thích làm gì." },
+          { q: "26. I'm ________ on playing badminton after school.", opts: ["A. keen", "B. fond", "C. fancy", "D. crazy"], ans: 0, exp: "be keen on + V-ing: say mê, thích làm gì." },
+          { q: "27. Ha Long Bay is a famous ________ for many tourists.", opts: ["A. market", "B. canal", "C. resort", "D. ferry"], ans: 2, exp: "resort: khu nghỉ dưỡng / điểm du lịch nghỉ dưỡng." },
+          { q: "28. Doing yoga helps you stay in ________.", opts: ["A. shape", "B. order", "C. touch", "D. place"], ans: 0, exp: "stay in shape: giữ dáng, giữ thân hình cân đối." },
+          { q: "29. She wears a silver ________ on her wrist.", opts: ["A. puzzle", "B. origami", "C. bracelet", "D. kit"], ans: 2, exp: "bracelet: vòng đeo tay (on her wrist)." },
+          { q: "30. I need a tool ________ to repair my bike.", opts: ["A. muscle", "B. balance", "C. message", "D. kit"], ans: 3, exp: "tool kit: bộ dụng cụ sửa chữa." },
+          { q: "31. Lan ________ her friend a message every evening.", opts: ["A. messaging", "B. messages", "C. message", "D. messaged"], ans: 1, exp: "Thì hiện tại đơn với chủ ngữ ngôi thứ ba số ít 'Lan' (every evening) → messages." },
+          { q: "32. She ________ paper cranes in her free time.", opts: ["A. folded", "B. folding", "C. folds", "D. fold"], ans: 2, exp: "Thì hiện tại đơn diễn tả thói quen lúc rảnh rỗi với chủ ngữ 'She' → folds." },
+          { q: "33. Origami is the Japanese art of ________ paper.", opts: ["A. folds", "B. folding", "C. folded", "D. folder"], ans: 1, exp: "Sau giới từ 'of' dùng danh động từ V-ing → folding." },
+          { q: "34. I ________ staying at home alone.", opts: ["A. detesting", "B. detest", "C. detests", "D. detested"], ans: 1, exp: "Chủ ngữ 'I' ở hiện tại đơn → detest (ghét cay ghét đắng)." },
+          { q: "35. I want to ________ my best friend to my birthday party.", opts: ["A. accept", "B. adore", "C. invite", "D. prefer"], ans: 2, exp: "invite sb to sth: mời ai tới sự kiện gì." },
+          { q: "36. Thank you for the ________. I'd love to come.", opts: ["A. inviting", "B. invitation", "C. invite", "D. invited"], ans: 1, exp: "Sau mạo từ 'the' cần danh từ → invitation (lời mời)." },
+          { q: "37. She always ________ invitations with a smile.", opts: ["A. accepting", "B. accept", "C. accepted", "D. accepts"], ans: 3, exp: "Trạng từ tần suất 'always' + chủ ngữ 'She' → accepts." },
+          { q: "38. We ________ in touch by email every week.", opts: ["A. take", "B. make", "C. have", "D. keep"], ans: 3, exp: "keep in touch: giữ liên lạc." },
+          { q: "39. I ________ tea to coffee.", opts: ["A. prefer", "B. like", "C. invite", "D. adore"], ans: 0, exp: "Cấu trúc: prefer A to B (thích A hơn B)." },
+          { q: "40. Doing exercise regularly helps build ________.", opts: ["A. muscle", "B. bracelet", "C. origami", "D. kit"], ans: 0, exp: "build muscle: xây dựng cơ bắp." },
+          { q: "41. Yoga helps you keep your body in good ________.", opts: ["A. shape", "B. form", "C. figure", "D. state"], ans: 0, exp: "keep one's body in good shape: giữ cơ thể khỏe đẹp, cân đối." },
+          { q: "42. It is ________ to hurt animals.", opts: ["A. cute", "B. cheap", "C. kind", "D. cruel"], ans: 3, exp: "cruel (adj): độc ác, tàn nhẫn." }
+        ]
+      },
+      {
+        name: "VII. VERB FORMS, WORD FORMS & SENTENCE TRANSFORMATION (3 câu)",
+        questions: [
+          { q: "43. Choose the correct form of the verb: We look forward to ________ (see) you next week.", opts: ["A. see", "B. seeing", "C. saw", "D. seen"], ans: 1, exp: "Cấu trúc: look forward to + V-ing (mong đợi làm gì) → seeing." },
+          { q: "44. Choose the correct word form: Good ________ is important for teenagers. (COMMUNICATE)", opts: ["A. communicative", "B. communicator", "C. communication", "D. communicated"], ans: 2, exp: "Sau tính từ 'Good' cần một danh từ làm chủ ngữ → communication (sự giao tiếp)." },
+          { q: "45. Choose the sentence that has the same meaning as: 'Tom runs faster than his brother.'", opts: ["A. His brother doesn't run as fast as Tom.", "B. His brother runs as fast as Tom.", "C. Tom doesn't run as fast as his brother.", "D. His brother runs faster than Tom."], ans: 0, exp: "So sánh hơn chuyển sang so sánh không bằng: His brother doesn't run as fast as Tom." }
+        ]
+      },
+      {
+        name: "VIII. READING (5 câu) – Đọc đoạn văn và chọn từ thích hợp điền vào chỗ trống",
+        passage: "<strong>My weekend hobbies</strong><br>Last weekend, my friends and I went to a mountain (1) ________ for snowboarding. I had never tried it before, but I was very (2) ________ to learn. At the beginning, I fell down many times. However, I did not give up. Now I can snowboard quite well, and I (3) ________ to try new sports every winter. My best friend is (4) ________ of making origami, so she folds paper animals at home. We often (5) ________ each other messages about our hobbies.",
+        questions: [
+          { q: "46. Gap (1):", opts: ["A. canal", "B. resort", "C. ferry", "D. market"], ans: 1, exp: "mountain resort: khu nghỉ dưỡng trên núi." },
+          { q: "47. Gap (2):", opts: ["A. keen", "B. detest", "C. fond", "D. crazy"], ans: 0, exp: "Cấu trúc: be keen to V (hào hứng, ham thích làm gì)." },
+          { q: "48. Gap (3):", opts: ["A. detest", "B. fancy", "C. prefer", "D. adore"], ans: 2, exp: "Chỉ có 'prefer' đi với 'to V' (prefer to try); detest, fancy, adore đi với V-ing." },
+          { q: "49. Gap (4):", opts: ["A. keen", "B. fond", "C. fancy", "D. crazy"], ans: 1, exp: "Cấu trúc: be fond of + V-ing." },
+          { q: "50. Gap (5):", opts: ["A. keep", "B. take", "C. make", "D. send"], ans: 3, exp: "send each other messages: gửi tin nhắn cho nhau." }
+        ]
+      }
+    ]
+  },
+
+  // ==================== ĐỀ 2 ====================
+  {
+    id: 2,
+    title: "Đề số 2",
+    subtitle: "Trọng tâm Unit 2: Life in the Countryside & Tổng hợp kiến thức HK1",
+    audioFile: "de2.wav",
+    audioTitle: "Exercise 3: Life in the countryside (Nghe và chọn đáp án đúng A, B hoặc C. Mỗi đoạn nghe 2 lần)",
+    transcript: "Speaker: Hello, I'm Lan. I live in a small village where the atmosphere is peaceful. In the morning, I help my parents feed the cattle, and then I go to the paddy field to harvest rice. We have a canal next to our house, so we use a ferry to cross it. The people here are hospitable, and they always offer help to each other.",
+    writingPrompt: "Write a paragraph (50–60 words) about life in the countryside.\n• Where do you live and what is it like?\n• What do people do in the morning?\n• What do you enjoy about the countryside? What are the disadvantages?",
+    writingSample: "I live in the countryside, and it is peaceful and beautiful. In the morning, people often go to work in the fields or take care of their animals. I enjoy the fresh air, green fields and friendly neighbours. However, there are not many shops or entertainment places, and public transport is sometimes inconvenient.",
+    sections: [
+      {
+        name: "I. LISTENING (5 câu)",
+        isListening: true,
+        questions: [
+          { q: "1. Where does Lan live?", opts: ["A. in a small village", "B. on an island", "C. in a big city"], ans: 0, exp: "Lan giới thiệu: 'I live in a small village where the atmosphere is peaceful.'" },
+          { q: "2. What does Lan do in the morning?", opts: ["A. feeds the cattle", "B. goes to school", "C. sells vegetables"], ans: 0, exp: "Lan nói: 'In the morning, I help my parents feed the cattle...'" },
+          { q: "3. What does Lan's family use to cross the canal?", opts: ["A. a bridge", "B. a bus", "C. a ferry"], ans: 2, exp: "Lan nói: '...so we use a ferry to cross it.'" },
+          { q: "4. What are the people in the village like?", opts: ["A. unfriendly", "B. noisy", "C. hospitable"], ans: 2, exp: "Lan nhận xét: 'The people here are hospitable...'" },
+          { q: "5. What does Lan harvest in the paddy field?", opts: ["A. tea", "B. coffee", "C. rice"], ans: 2, exp: "Lan nói: '...I go to the paddy field to harvest rice.'" }
+        ]
+      },
+      {
+        name: "II. PRONUNCIATION (4 câu) – Chọn từ có phần đuôi phát âm khác",
+        questions: [
+          { q: "6. Choose the word whose -ed ending is pronounced differently:", opts: ["A. cleaned", "B. closed", "C. laughed", "D. lived"], ans: 2, exp: "laughed phát âm đuôi /t/; cleaned, closed, lived phát âm đuôi /d/." },
+          { q: "7. Choose the word whose -ed ending is pronounced differently:", opts: ["A. fixed", "B. cleaned", "C. watched", "D. cooked"], ans: 1, exp: "cleaned phát âm đuôi /d/; fixed, watched, cooked phát âm đuôi /t/." },
+          { q: "8. Choose the word whose -s ending is pronounced differently:", opts: ["A. plays", "B. helps", "C. loves", "D. reads"], ans: 1, exp: "helps phát âm đuôi /s/; plays, loves, reads phát âm đuôi /z/." },
+          { q: "9. Choose the word whose -s/-es ending is pronounced differently:", opts: ["A. churches", "B. classes", "C. cats", "D. dishes"], ans: 2, exp: "cats phát âm đuôi /s/; churches, classes, dishes phát âm đuôi /ɪz/." }
+        ]
+      },
+      {
+        name: "III. WORD STRESS (2 câu) – Chọn từ có trọng âm khác",
+        questions: [
+          { q: "10. Choose the word with a different stress pattern:", opts: ["A. origami", "B. bracelet", "C. fancy", "D. puzzle"], ans: 0, exp: "origami nhấn âm 3 (/ˌɒrɪˈɡɑːmi/); bracelet, fancy, puzzle nhấn âm 1." },
+          { q: "11. Choose the word with a different stress pattern:", opts: ["A. famous", "B. message", "C. patient", "D. invitation"], ans: 3, exp: "invitation nhấn âm 3 (/ˌɪnvɪˈteɪʃn/); famous, message, patient nhấn âm 1." }
+        ]
+      },
+      {
+        name: "IV. SIGNS & NOTICES (4 câu) – Biển báo và Thông báo",
+        questions: [
+          { q: "12. What does this sign mean?", sign: { icon: "⛴️", text: "FERRY CROSSING" }, opts: ["A. A bus station.", "B. An airport for planes.", "C. A ferry crossing point."], ans: 2, exp: "Biển báo bến phà / điểm qua phà (ferry crossing point)." },
+          { q: "13. What does this sign mean?", sign: { icon: "🏊❌", text: "NO SWIMMING IN THE CANAL" }, opts: ["A. No swimming in the canal.", "B. Fishing is free in the canal.", "C. Swimming is allowed in the canal."], ans: 0, exp: "Cấm bơi lội ở con kênh (No swimming in the canal)." },
+          { q: "14. Read the notice and choose the best answer:\nWhat will students do in the paddy field?", notice: "COUNTRYSIDE HOMESTAY\nOur class will stay in a village homestay for two days. We will help the villagers harvest rice in the paddy field.\nTip: Bring a hat, a raincoat and a bottle of water.", opts: ["A. sell clothes", "B. play football", "C. help the villagers harvest rice"], ans: 2, exp: "Thông báo nêu rõ: 'We will help the villagers harvest rice in the paddy field.'" },
+          { q: "15. Read the notice and choose the best answer:\nWhere should passengers buy tickets?", notice: "FERRY SERVICE\nThe last ferry to the island leaves the port at 5 p.m. on weekdays.\nPlease note: Passengers must buy tickets at the port before boarding.", opts: ["A. on the ferry", "B. at the school gate", "C. at the port"], ans: 2, exp: "Hành khách phải mua vé tại cảng trước khi lên phà: 'buy tickets at the port'." }
+        ]
+      },
+      {
+        name: "V. ORDERING & DIALOGUE (7 câu) – Sắp xếp câu và Hoàn thành hội thoại",
+        questions: [
+          { q: "16. Put the sentences in the correct order:\na. We helped the villagers harvest rice in the paddy field.\nb. The people were very hospitable and friendly.\nc. We will visit them again next year.\nd. Last summer, our class visited a village in the highlands.", opts: ["A. d - a - b - c", "B. a - b - c - d", "C. d - b - a - c", "D. c - d - b - a"], ans: 0, exp: "Mở đầu chuyến đi mùa hè (d) → Hoạt động gặt lúa (a) → Nhận xét con người (b) → Dự định quay lại (c)." },
+          { q: "17. Put the sentences in the correct order:\na. We enjoyed listening to the folk songs.\nb. We bought some handicrafts and speciality food.\nc. The sellers were friendly and helpful.\nd. Yesterday, we went to the local market with our teacher.", opts: ["A. c - a - b - d", "B. d - b - c - a", "C. d - b - a - c", "D. c - b - d - a"], ans: 1, exp: "Hôm qua đi chợ địa phương (d) → Mua đồ thủ công & đặc sản (b) → Người bán thân thiện (c) → Thưởng thức dân ca (a)." },
+          { q: "18. Put the sentences in the correct order:\na. My village is very quiet in the evening.\nb. There is a canal next to the rice fields.\nc. People use a small ferry to cross the canal.\nd. The atmosphere is peaceful and relaxing.", opts: ["A. b - a - d - c", "B. d - c - b - a", "C. a - b - c - d", "D. a - d - b - c"], ans: 2, exp: "Giới thiệu ngôi làng yên tĩnh (a) → Có con kênh cạnh đồng lúa (b) → Dùng phà qua kênh (c) → Không khí thanh bình (d)." },
+          { q: "19. Put the sentences in the correct order:\na. She feels healthy and happy.\nb. Anna is a student who lives in Sweden.\nc. She rides her bike to school every day.\nd. She eats fresh food and exercises regularly.", opts: ["A. d - b - c - a", "B. b - d - c - a", "C. c - b - d - a", "D. c - a - d - b"], ans: 1, exp: "Giới thiệu Anna (b) → Thói quen ăn uống tập luyện (d) → Đạp xe đi học (c) → Kết quả khỏe mạnh (a)." },
+          { q: "20. A: How do you go to school every day?\nB: ________", opts: ["A. I ride my bike.", "B. I go to the countryside every day.", "C. I stay at home."], ans: 0, exp: "Hỏi phương tiện đi học → 'I ride my bike' (Mình đạp xe)." },
+          { q: "21. A: Would you like some tea or coffee?\nB: ________", opts: ["A. No, the ferry leaves at five.", "B. Yes, I'm the most generous person.", "C. Tea, please. I prefer it to coffee."], ans: 2, exp: "Câu hỏi lựa chọn trà hay cà phê → 'Tea, please. I prefer it to coffee.'" },
+          { q: "22. A: What do you usually do at weekends?\nB: ________", opts: ["A. We spend two hours on the internet every day.", "B. We stay in a village and help the villagers.", "C. We cook banh chung for the market."], ans: 1, exp: "Hỏi hoạt động cuối tuần → 'We stay in a village and help the villagers.'" }
+        ]
+      },
+      {
+        name: "VI. VOCABULARY & GRAMMAR (20 câu) – Từ vựng và Ngữ pháp",
+        questions: [
+          { q: "23. Please don't ________ your friends' feelings.", opts: ["A. hurting", "B. hurts", "C. hurtful", "D. hurt"], ans: 3, exp: "Sau 'don't' dùng động từ nguyên thể → hurt." },
+          { q: "24. My father is a very ________ man. He never gets angry.", opts: ["A. patiently", "B. patient", "C. patience", "D. impatient"], ans: 1, exp: "Trước danh từ 'man' cần tính từ chỉ tính cách → patient (kiên nhẫn)." },
+          { q: "25. Do you ________ the internet every day?", opts: ["A. browse", "B. concentrate", "C. connect", "D. bully"], ans: 0, exp: "browse the internet: lướt mạng." },
+          { q: "26. I can't ________ on my homework with the TV on.", opts: ["A. concentrate", "B. connect", "C. craft", "D. bully"], ans: 0, exp: "concentrate on sth: tập trung vào việc gì." },
+          { q: "27. Many families ________ rice in the valley.", opts: ["A. cultivator", "B. cultivable", "C. cultivation", "D. cultivate"], ans: 3, exp: "Chủ ngữ số nhiều 'Many families' cần động từ nguyên thể → cultivate (canh tác, trồng trọt)." },
+          { q: "28. Buffalo and ________ are common livestock in the highlands.", opts: ["A. feature", "B. canal", "C. cattle", "D. crops"], ans: 2, exp: "cattle: gia súc (trâu bò)." },
+          { q: "29. The farmers ________ the rice in autumn.", opts: ["A. feed", "B. dry", "C. plough", "D. harvest"], ans: 3, exp: "harvest the rice: thu hoạch lúa." },
+          { q: "30. A ________ is a boat that carries people across a river.", opts: ["A. bus", "B. canal", "C. lighthouse", "D. ferry"], ans: 3, exp: "ferry: phà (thuyền chở người qua sông)." },
+          { q: "31. The ________ of the village is very peaceful.", opts: ["A. surroundings", "B. speciality", "C. crop", "D. cattle"], ans: 0, exp: "surroundings: cảnh quan xung quanh." },
+          { q: "32. Hue cuisine is a ________ of the region.", opts: ["A. special", "B. speciality", "C. specialize", "D. specially"], ans: 1, exp: "Sau mạo từ 'a' cần danh từ → speciality (đặc sản)." },
+          { q: "33. The waterwheel ________ water to the fields.", opts: ["A. rising", "B. risen", "C. rise", "D. raises"], ans: 3, exp: "Cọn nước đưa/nâng nước lên ruộng (chủ ngữ số ít 'The waterwheel' + ngoại động từ có tân ngữ 'water') → raises." },
+          { q: "34. Ethnic groups have their own ________ and customs.", opts: ["A. traditionally", "B. traditional", "C. traditionalism", "D. traditions"], ans: 3, exp: "Song song với danh từ số nhiều 'customs' cần danh từ số nhiều → traditions." },
+          { q: "35. Festivals ________ our cultural life.", opts: ["A. enrich", "B. enriched", "C. enrichment", "D. rich"], ans: 0, exp: "Chủ ngữ số nhiều 'Festivals' cần động từ ở hiện tại đơn → enrich (làm phong phú thêm)." },
+          { q: "36. Stilt houses are a ________ feature of the highland villages.", opts: ["A. unique", "B. uniqued", "C. uniquely", "D. uniqueness"], ans: 0, exp: "Trước danh từ 'feature' cần tính từ → unique (độc đáo)." },
+          { q: "37. The ________ people move from place to place to find grass for their animals.", opts: ["A. nomad", "B. nomads", "C. nomadism", "D. nomadic"], ans: 3, exp: "nomadic people: người du mục (tính từ bổ nghĩa cho people)." },
+          { q: "38. Our ________ with tourists is always friendly.", opts: ["A. interactive", "B. interact", "C. interaction", "D. interacting"], ans: 2, exp: "Sau tính từ sở hữu 'Our' cần danh từ → interaction (sự tương tác)." },
+          { q: "39. Many people want to ________ traditional music today.", opts: ["A. revival", "B. revive", "C. revived", "D. reviving"], ans: 1, exp: "Sau 'want to' dùng động từ nguyên thể → revive (hồi sinh, khôi phục)." },
+          { q: "40. He is ________ on his parents for money.", opts: ["A. depend", "B. dependence", "C. independent", "D. dependent"], ans: 3, exp: "be dependent on sb: phụ thuộc vào ai." },
+          { q: "41. She wants to be ________ and live alone.", opts: ["A. independence", "B. dependent", "C. independently", "D. independent"], ans: 3, exp: "Sau 'be' cần tính từ → independent (tự lập, độc lập)." },
+          { q: "42. Students should ________ their health by eating well and exercising.", opts: ["A. maintains", "B. maintained", "C. maintain", "D. maintenance"], ans: 2, exp: "Sau động từ khuyết thiếu 'should' dùng nguyên thể → maintain (duy trì)." }
+        ]
+      },
+      {
+        name: "VII. VERB FORMS, WORD FORMS & SENTENCE TRANSFORMATION (4 câu)",
+        questions: [
+          { q: "43. Choose the correct verb form: If you save money now, you ________ (buy) a new bike next month.", opts: ["A. buy", "B. will buy", "C. bought", "D. buying"], ans: 1, exp: "Câu điều kiện loại 1: If + S + V(hiện tại đơn), S + will + V → will buy." },
+          { q: "44. Choose the correct word form: The village is ________ at night. (PEACE)", opts: ["A. peace", "B. peacefully", "C. peaceful", "D. peacefulness"], ans: 2, exp: "Sau động từ to be 'is' cần tính từ → peaceful (yên bình)." },
+          { q: "45. Choose the sentence that has the same meaning as: 'Mai is more patient than Lan.'", opts: ["A. Lan is not as patient as Mai.", "B. Lan is as patient as Mai.", "C. Mai is not as patient as Lan.", "D. Lan is more patient than Mai."], ans: 0, exp: "Mai kiên nhẫn hơn Lan = Lan không kiên nhẫn bằng Mai." },
+          { q: "46. Choose the sentence that has the same meaning as: 'If you don't study, you will fail the exam.'", opts: ["A. Unless you don't study, you will fail the exam.", "B. Unless you study, you will pass the exam.", "C. Unless you study, you will fail the exam.", "D. If you study, you will fail the exam."], ans: 2, exp: "Unless = If ... not: Unless you study, you will fail the exam." }
+        ]
+      },
+      {
+        name: "VIII. READING (4 câu) – Đọc đoạn văn và chọn đáp án đúng",
+        passage: "<strong>A day in the countryside</strong><br>My family lives in a small village by a wide river. Every morning, my father takes the cattle to the pasture, and my mother cultivates vegetables in our garden. I usually help her after breakfast. In the afternoon, I go to the paddy field with my friends to catch fish in the canal. The villagers are very hospitable, and they often share their crops with each other. Life here is slower than in the city, but it is peaceful and healthy. I think the countryside is a wonderful place to live.",
+        questions: [
+          { q: "47. Where does the family live?", opts: ["A. in a big city centre", "B. on a high mountain", "C. in a small village by a river", "D. in a school dormitory"], ans: 2, exp: "Câu đầu tiên: 'My family lives in a small village by a wide river.'" },
+          { q: "48. What does the mother do in the garden?", opts: ["A. feeds the cattle", "B. repairs bicycles", "C. sells clothes", "D. cultivates vegetables"], ans: 3, exp: "Trong bài: '...and my mother cultivates vegetables in our garden.'" },
+          { q: "49. What do the friends do in the afternoon?", opts: ["A. study in a laboratory", "B. catch fish in the canal", "C. watch films at home", "D. play in a supermarket"], ans: 1, exp: "Trong bài: 'In the afternoon, I go to the paddy field with my friends to catch fish in the canal.'" },
+          { q: "50. How does the writer describe life in the village?", opts: ["A. faster and noisier than in the city", "B. expensive and crowded", "C. dangerous and unhealthy", "D. slower than in the city, but peaceful and healthy"], ans: 3, exp: "Trong bài: 'Life here is slower than in the city, but it is peaceful and healthy.'" }
+        ]
+      }
+    ]
+  },
+
+  // ==================== ĐỀ 3 ====================
+  {
+    id: 3,
+    title: "Đề số 3",
+    subtitle: "Trọng tâm Unit 3: Teenagers & Tổng hợp kiến thức HK1",
+    audioFile: "de3.wav",
+    audioTitle: "Exercise 2: Teenagers and the internet (Nghe và chọn đáp án đúng A, B hoặc C. Mỗi đoạn nghe 2 lần)",
+    transcript: "Woman: Do you spend a lot of time on the internet, Minh?\nMan: About two hours a day. I browse websites and connect with my friends on social media.\nWoman: Doesn't it make you feel stressed?\nMan: Sometimes, because of schoolwork. So I turn off my phone and study in a quiet room.\nWoman: That's a good idea. Do your parents agree with you?\nMan: Yes, they say I should concentrate more on my homework.",
+    writingPrompt: "Write a paragraph (50–60 words) about the internet and teenagers.\n• How much time do teenagers spend online?\n• What do they usually do on the internet?\n• What are the advantages and disadvantages? What advice would you give?",
+    writingSample: "Teenagers often spend two or three hours a day online. They use the internet to study, play games, watch videos and chat with friends. It helps them learn new things and communicate easily. However, spending too much time online can affect their health and studies. Teenagers should use the internet wisely and take regular breaks.",
+    sections: [
+      {
+        name: "I. LISTENING (5 câu)",
+        isListening: true,
+        questions: [
+          { q: "1. How long does Minh spend on the internet?", opts: ["A. about ten minutes a day", "B. about two hours a week", "C. about two hours a day"], ans: 2, exp: "Minh trả lời: 'About two hours a day.'" },
+          { q: "2. What does Minh do on social media?", opts: ["A. He browses websites and connects with friends.", "B. He plays computer games all night.", "C. He sells old books."], ans: 0, exp: "Minh nói: 'I browse websites and connect with my friends on social media.'" },
+          { q: "3. Why does Minh sometimes feel stressed?", opts: ["A. because of his friends", "B. because of schoolwork", "C. because of the weather"], ans: 1, exp: "Minh trả lời: 'Sometimes, because of schoolwork.'" },
+          { q: "4. What does Minh do when he feels stressed?", opts: ["A. He goes to the market.", "B. He sleeps in the afternoon.", "C. He turns off his phone and studies in a quiet room."], ans: 2, exp: "Minh nói: 'So I turn off my phone and study in a quiet room.'" },
+          { q: "5. What do his parents say?", opts: ["A. He should concentrate more on his homework.", "B. He should join a football team.", "C. He should buy a new phone."], ans: 0, exp: "Minh kể: 'Yes, they say I should concentrate more on my homework.'" }
+        ]
+      },
+      {
+        name: "II. PRONUNCIATION (4 câu) – Chọn từ có phần đuôi phát âm khác",
+        questions: [
+          { q: "6. Choose the word whose -ed ending is pronounced differently:", opts: ["A. visited", "B. planted", "C. arrived", "D. decided"], ans: 2, exp: "arrived phát âm đuôi /d/; visited, planted, decided phát âm đuôi /ɪd/." },
+          { q: "7. Choose the word whose -ed ending is pronounced differently:", opts: ["A. passed", "B. helped", "C. pushed", "D. opened"], ans: 3, exp: "opened phát âm đuôi /d/; passed, helped, pushed phát âm đuôi /t/." },
+          { q: "8. Choose the word whose -s ending is pronounced differently:", opts: ["A. stays", "B. rides", "C. plays", "D. likes"], ans: 3, exp: "likes phát âm đuôi /s/; stays, rides, plays phát âm đuôi /z/." },
+          { q: "9. Choose the word whose -s ending is pronounced differently:", opts: ["A. comes", "B. goes", "C. takes", "D. sees"], ans: 2, exp: "takes phát âm đuôi /s/; comes, goes, sees phát âm đuôi /z/." }
+        ]
+      },
+      {
+        name: "III. WORD STRESS (2 câu) – Chọn từ có trọng âm khác",
+        questions: [
+          { q: "10. Choose the word with a different stress pattern:", opts: ["A. crazy", "B. bracelet", "C. famous", "D. accept"], ans: 3, exp: "accept nhấn âm 2 (/əkˈsept/); crazy, bracelet, famous nhấn âm 1." },
+          { q: "11. Choose the word with a different stress pattern:", opts: ["A. invite", "B. puzzle", "C. message", "D. fancy"], ans: 0, exp: "invite nhấn âm 2 (/ɪnˈvaɪt/); puzzle, message, fancy nhấn âm 1." }
+        ]
+      },
+      {
+        name: "IV. SIGNS & NOTICES (4 câu) – Biển báo và Thông báo",
+        questions: [
+          { q: "12. What does this sign mean?", sign: { icon: "🚫🗣️", text: "NO BULLYING ZONE" }, opts: ["A. Please play sports here.", "B. Bullying is encouraged here.", "C. No bullying here."], ans: 2, exp: "Biển báo khu vực không bắt nạt học đường (No bullying here)." },
+          { q: "13. What does this sign mean?", sign: { icon: "📵", text: "TURN OFF MOBILE PHONES" }, opts: ["A. Please turn off your mobile phone.", "B. Phones are sold here.", "C. Please use your phone here."], ans: 0, exp: "Vui lòng tắt điện thoại di động (Please turn off your mobile phone)." },
+          { q: "14. Read the notice and choose the best answer:\nWhat is the talk about?", notice: "ANTI-BULLYING WEEK\nAll students must attend the talk in the hall on Monday morning. Teachers will discuss how to stop bullying.\nReminder: Please wear your school uniform to the talk.", opts: ["A. how to cook pho", "B. how to play the guitar", "C. how to stop bullying"], ans: 2, exp: "Thông báo ghi: 'Teachers will discuss how to stop bullying.'" },
+          { q: "15. Read the notice and choose the best answer:\nWhat must students do in the study room?", notice: "STUDY ROOM RULES\nStudents in the study room must turn off their mobile phones and concentrate on their schoolwork.\nGood to know: The study room is open from 7 a.m. to 5 p.m. every day.", opts: ["A. play computer games", "B. turn off their mobile phones", "C. listen to loud music"], ans: 1, exp: "Nội quy phòng tự học: 'Students in the study room must turn off their mobile phones...'" }
+        ]
+      },
+      {
+        name: "V. ORDERING & DIALOGUE (7 câu) – Sắp xếp câu và Hoàn thành hội thoại",
+        questions: [
+          { q: "16. Put the sentences in the correct order:\na. Sometimes they feel stressed about their schoolwork.\nb. They should turn off their phones and study in a quiet room.\nc. They browse websites and connect with friends online.\nd. Many teenagers spend a lot of time on the internet.", opts: ["A. d - c - a - b", "B. b - a - c - d", "C. c - b - a - d", "D. c - b - d - a"], ans: 0, exp: "Nêu thực trạng dùng internet (d) → Hoạt động online (c) → Vấn đề căng thẳng (a) → Giải pháp (b)." },
+          { q: "17. Put the sentences in the correct order:\na. The room is open from seven in the morning.\nb. Students must turn off their mobile phones there.\nc. They concentrate on their schoolwork in silence.\nd. Our school has a study room for students.", opts: ["A. d - b - a - c", "B. d - b - c - a", "C. b - c - a - d", "D. b - a - c - d"], ans: 1, exp: "Giới thiệu phòng tự học (d) → Quy định tắt điện thoại (b) → Tập trung học trong im lặng (c) → Giờ mở cửa (a)." },
+          { q: "18. Put the sentences in the correct order:\na. Parents can help by setting time limits.\nb. Some of them spend too much time online.\nc. Students should balance study and fun.\nd. Many students use the internet for their homework.", opts: ["A. b - d - c - a", "B. d - c - b - a", "C. d - b - a - c", "D. d - c - a - b"], ans: 2, exp: "Học sinh dùng mạng làm bài tập (d) → Một số dùng quá nhiều (b) → Bố mẹ giúp giới hạn thời gian (a) → Cân bằng học và chơi (c)." },
+          { q: "19. Put the sentences in the correct order:\na. They can share their feelings with their parents.\nb. Teenagers should keep in touch with their family.\nc. Families become closer and happier.\nd. Good communication helps them feel supported.", opts: ["A. c - a - b - d", "B. b - a - d - c", "C. a - b - c - d", "D. a - d - c - b"], ans: 1, exp: "Khuyên giữ liên lạc với gia đình (b) → Chia sẻ cảm xúc với bố mẹ (a) → Giao tiếp tốt giúp được ủng hộ (d) → Gia đình gắn kết (c)." },
+          { q: "20. A: Can you help me with my homework?\nB: ________", opts: ["A. No, the market is closed on Sunday.", "B. Sure, I don't mind helping you.", "C. Sure, I'm patient and I like cooking."], ans: 1, exp: "Đồng ý giúp đỡ một cách tự nhiên: 'Sure, I don't mind helping you.'" },
+          { q: "21. A: What's the matter with you?\nB: ________", opts: ["A. I bought a new bracelet yesterday.", "B. I feel stressed about my exams.", "C. I love listening to the gong."], ans: 1, exp: "Hỏi thăm khi thấy bạn có chuyện buồn/lo lắng → 'I feel stressed about my exams.'" },
+          { q: "22. A: Do you often use the internet?\nB: ________", opts: ["A. Yes, I browse websites every evening.", "B. Yes, I harvest rice in the summer.", "C. No, I'm a member of the ethnic group."], ans: 0, exp: "Trả lời câu hỏi về tần suất dùng internet → 'Yes, I browse websites every evening.'" }
+        ]
+      },
+      {
+        name: "VI. VOCABULARY & GRAMMAR (20 câu) – Từ vựng và Ngữ pháp",
+        questions: [
+          { q: "23. Eating too much junk food is ________ to your health.", opts: ["A. harm", "B. harmfully", "C. harmful", "D. harmless"], ans: 2, exp: "be harmful to sth: có hại cho cái gì." },
+          { q: "24. I don't mind ________ the dishes after dinner.", opts: ["A. wash", "B. to wash", "C. washing", "D. washed"], ans: 2, exp: "mind + V-ing: ngại làm gì." },
+          { q: "25. She enjoys ________ novels in her free time.", opts: ["A. read", "B. reads", "C. reading", "D. to read"], ans: 2, exp: "enjoy + V-ing: thích làm gì." },
+          { q: "26. He wants ________ a new bicycle.", opts: ["A. to buy", "B. bought", "C. buying", "D. buy"], ans: 0, exp: "want + to V: muốn làm gì." },
+          { q: "27. They decided ________ a picnic in the park.", opts: ["A. to have", "B. have", "C. had", "D. having"], ans: 0, exp: "decide + to V: quyết định làm gì." },
+          { q: "28. Would you like ________ with me to the cinema?", opts: ["A. came", "B. coming", "C. come", "D. to come"], ans: 3, exp: "Would you like + to V: mời ai làm gì." },
+          { q: "29. Lan ________ listening to classical music.", opts: ["A. enjoys", "B. wants", "C. decides", "D. hopes"], ans: 0, exp: "Chỉ có 'enjoys' đi với V-ing (listening); wants, decides, hopes đi với to V." },
+          { q: "30. Mai is interested ________ taking photos.", opts: ["A. for", "B. at", "C. on", "D. in"], ans: 3, exp: "be interested in + V-ing: hứng thú với việc gì." },
+          { q: "31. We are looking forward to ________ you at the party.", opts: ["A. seen", "B. seeing", "C. see", "D. saw"], ans: 1, exp: "look forward to + V-ing: mong chờ làm gì." },
+          { q: "32. It's no use ________ him; he never listens.", opts: ["A. to persuade", "B. persuade", "C. persuading", "D. persuaded"], ans: 2, exp: "It's no use + V-ing: thật vô ích khi làm gì." },
+          { q: "33. It's worth ________ this museum. It is very interesting.", opts: ["A. visiting", "B. to visit", "C. visited", "D. visit"], ans: 0, exp: "be worth + V-ing: đáng để làm gì." },
+          { q: "34. I spend two hours ________ my room every weekend.", opts: ["A. to clean", "B. cleaned", "C. clean", "D. cleaning"], ans: 3, exp: "spend + thời gian + V-ing: dành bao lâu làm gì." },
+          { q: "35. I'm not interested ________ watching horror films.", opts: ["A. for", "B. in", "C. at", "D. on"], ans: 1, exp: "be interested in: quan tâm, thích thú." },
+          { q: "36. This box is ________ than that one.", opts: ["A. heavier", "B. heaviest", "C. more heavy", "D. heavyer"], ans: 0, exp: "So sánh hơn với tính từ 2 âm tiết tận cùng là -y (heavy → heavier)." },
+          { q: "37. Tom runs ________ than his brother.", opts: ["A. more fast", "B. the fastest", "C. fastest", "D. faster"], ans: 3, exp: "So sánh hơn với trạng từ ngắn 'fast' → faster." },
+          { q: "38. She speaks English ________ than me.", opts: ["A. fluenter", "B. fluentlier", "C. most fluently", "D. more fluently"], ans: 3, exp: "So sánh hơn với trạng từ dài 'fluently' → more fluently." },
+          { q: "39. This year's crops are ________ than last year's.", opts: ["A. more good", "B. gooder", "C. best", "D. better"], ans: 3, exp: "Dạng so sánh hơn bất quy tắc của 'good' là 'better'." },
+          { q: "40. The river is ________ than the canal.", opts: ["A. wider", "B. widest", "C. the widest", "D. more wide"], ans: 0, exp: "So sánh hơn với tính từ ngắn 'wide' → wider." },
+          { q: "41. The village is ________ than the city.", opts: ["A. more quiet", "B. quieter", "C. more quieter", "D. quietest"], ans: 1, exp: "Tính từ 2 âm tiết tận cùng là -et (quiet) dùng dạng so sánh hơn 'quieter'." },
+          { q: "42. My brother works ________ than my sister.", opts: ["A. more hard", "B. hardest", "C. the hardest", "D. harder"], ans: 3, exp: "So sánh hơn với trạng từ ngắn 'hard' → harder." }
+        ]
+      },
+      {
+        name: "VII. VERB FORMS, WORD FORMS & SENTENCE TRANSFORMATION (4 câu)",
+        questions: [
+          { q: "43. Choose the correct verb form: Do you mind ________ (help) me with the homework?", opts: ["A. help", "B. to help", "C. helping", "D. helped"], ans: 2, exp: "Sau 'Do you mind' dùng V-ing → helping." },
+          { q: "44. Choose the correct word form: Many students suffer from video game ________. (ADDICT)", opts: ["A. addict", "B. addicted", "C. addiction", "D. addictive"], ans: 2, exp: "Sau cụm danh từ 'video game' cần danh từ chỉ chứng nghiện → addiction." },
+          { q: "45. Choose the sentence that has the same meaning as: 'He is very keen on football.'", opts: ["A. He is very interested in football.", "B. He detests playing football.", "C. He is fond at football.", "D. He is bored with football."], ans: 0, exp: "be keen on = be interested in (rất thích / quan tâm đến)." },
+          { q: "46. Choose the sentence that has the same meaning as: 'It is raining, so we stay at home.'", opts: ["A. We stay at home because it is raining.", "B. Because it is raining, so we stay at home.", "C. We stay at home although it is raining.", "D. It is raining because we stay at home."], ans: 0, exp: "Mệnh đề chỉ nguyên nhân dùng 'because' (không dùng đồng thời cả 'because' và 'so')." }
+        ]
+      },
+      {
+        name: "VIII. READING (4 câu) – Đọc đoạn văn và chọn đáp án đúng",
+        passage: "<strong>Living a healthy lifestyle</strong><br>Nowadays, many young people spend hours sitting in front of screens. Doctors say this is harmful to their health. A healthy lifestyle includes eating fresh food, doing exercise and getting enough sleep. Students who exercise regularly often have more energy for study. If you want to feel better, you should drink plenty of water and avoid junk food. Many schools now organize sports days and healthy lifestyle weeks to encourage students.",
+        questions: [
+          { q: "47. What do many young people spend hours doing?", opts: ["A. working in the fields", "B. travelling abroad", "C. cooking big meals", "D. sitting in front of screens"], ans: 3, exp: "Câu đầu tiên: 'Nowadays, many young people spend hours sitting in front of screens.'" },
+          { q: "48. What does a healthy lifestyle include?", opts: ["A. fresh food, exercise and enough sleep", "B. smoking and drinking coffee", "C. junk food and late nights", "D. staying in bed all day"], ans: 0, exp: "Trong bài: 'A healthy lifestyle includes eating fresh food, doing exercise and getting enough sleep.'" },
+          { q: "49. What do students who exercise regularly often have?", opts: ["A. less time for school", "B. more screen time", "C. a lot of junk food", "D. more energy for study"], ans: 3, exp: "Trong bài: 'Students who exercise regularly often have more energy for study.'" },
+          { q: "50. What do many schools organize to encourage students?", opts: ["A. computer competitions only", "B. international music festivals", "C. sports days and healthy lifestyle weeks", "D. trips to the deep sea"], ans: 2, exp: "Câu cuối: 'Many schools now organize sports days and healthy lifestyle weeks to encourage students.'" }
+        ]
+      }
+    ]
+  },
+
+  // ==================== ĐỀ 4 ====================
+  {
+    id: 4,
+    title: "Đề số 4",
+    subtitle: "Trọng tâm Unit 4: Ethnic Groups of Viet Nam & Tổng hợp kiến thức HK1",
+    audioFile: "de4.wav",
+    audioTitle: "Exercise 4: Ethnic groups of Viet Nam (Nghe và chọn đáp án đúng A, B hoặc C. Mỗi đoạn nghe 2 lần)",
+    transcript: "Speaker: Our village is home to the H'Mong people. Every Sunday morning, villagers go to the local market to buy and sell livestock, vegetables and handicrafts. The women wear colourful costumes with traditional patterns. Visitors often say that the market is unique, and they enjoy listening to the flute and the gong at the festival.",
+    writingPrompt: "Write a paragraph (50–60 words) about an ethnic group in Viet Nam that you know.\n• Which ethnic group is it? Where do they live?\n• What costumes or festivals do they have?\n• Why is their culture special?",
+    writingSample: "The Thai are an ethnic group in Viet Nam. They mainly live in the northwestern mountainous areas. They have beautiful traditional costumes, especially colourful skirts. They also celebrate festivals with traditional dances and music. Their culture is special because they have many interesting customs and traditions. I would like to learn more about their culture.",
+    sections: [
+      {
+        name: "I. LISTENING (5 câu)",
+        isListening: true,
+        questions: [
+          { q: "1. What group of people lives in the village?", opts: ["A. the Kinh people", "B. the H'Mong people", "C. the Tay people"], ans: 1, exp: "Người nói giới thiệu: 'Our village is home to the H'Mong people.'" },
+          { q: "2. When do villagers go to the local market?", opts: ["A. every Monday evening", "B. every Sunday morning", "C. every Saturday night"], ans: 1, exp: "Trong bài: 'Every Sunday morning, villagers go to the local market...'" },
+          { q: "3. What do people sell at the market?", opts: ["A. livestock, vegetables and handicrafts", "B. computers and cars", "C. books and toys"], ans: 0, exp: "Trong bài: '...to buy and sell livestock, vegetables and handicrafts.'" },
+          { q: "4. What do visitors say about the market?", opts: ["A. It is unique.", "B. It is boring.", "C. It is too expensive."], ans: 0, exp: "Trong bài: 'Visitors often say that the market is unique...'" },
+          { q: "5. What instruments can visitors hear at the festival?", opts: ["A. the flute and the gong", "B. the piano and the drums", "C. the guitar and the violin"], ans: 0, exp: "Trong bài: '...and they enjoy listening to the flute and the gong at the festival.'" }
+        ]
+      },
+      {
+        name: "II. PRONUNCIATION (4 câu) – Chọn từ có phần đuôi phát âm khác",
+        questions: [
+          { q: "6. Choose the word whose -ed ending is pronounced differently:", opts: ["A. raised", "B. showed", "C. asked", "D. lived"], ans: 2, exp: "asked phát âm đuôi /t/; raised, showed, lived phát âm đuôi /d/." },
+          { q: "7. Choose the word whose -ed ending is pronounced differently:", opts: ["A. painted", "B. looked", "C. needed", "D. wanted"], ans: 1, exp: "looked phát âm đuôi /t/; painted, needed, wanted phát âm đuôi /ɪd/." },
+          { q: "8. Choose the word whose -s ending is pronounced differently:", opts: ["A. pools", "B. trains", "C. sports", "D. sees"], ans: 2, exp: "sports phát âm đuôi /s/; pools, trains, sees phát âm đuôi /z/." },
+          { q: "9. Choose the word whose -s/-es ending is pronounced differently:", opts: ["A. bikes", "B. wishes", "C. glasses", "D. buses"], ans: 0, exp: "bikes phát âm đuôi /s/; wishes, glasses, buses phát âm đuôi /ɪz/." }
+        ]
+      },
+      {
+        name: "III. WORD STRESS (2 câu) – Chọn từ có trọng âm khác",
+        questions: [
+          { q: "10. Choose the word with a different stress pattern:", opts: ["A. balance", "B. crazy", "C. fancy", "D. adore"], ans: 3, exp: "adore nhấn âm 2 (/əˈdɔːr/); balance, crazy, fancy nhấn âm 1." },
+          { q: "11. Choose the word with a different stress pattern:", opts: ["A. crazy", "B. addiction", "C. fancy", "D. famous"], ans: 1, exp: "addiction nhấn âm 2 (/əˈdɪkʃn/); crazy, fancy, famous nhấn âm 1." }
+        ]
+      },
+      {
+        name: "IV. SIGNS & NOTICES (4 câu) – Biển báo và Thông báo",
+        questions: [
+          { q: "12. What does this sign mean?", sign: { icon: "🧺🧶", text: "LOCAL HANDICRAFT MARKET" }, opts: ["A. A hospital for animals.", "B. A local market for handicrafts and food.", "C. A supermarket with big cars."], ans: 1, exp: "Biển báo chợ địa phương bán đồ thủ công và thực phẩm." },
+          { q: "13. What does this sign mean?", sign: { icon: "👟❌", text: "PLEASE REMOVE YOUR SHOES" }, opts: ["A. Please take off your shoes before you enter.", "B. Please wear your shoes inside.", "C. Shoes are sold here."], ans: 0, exp: "Vui lòng cởi giày trước khi bước vào (take off your shoes)." },
+          { q: "14. Read the notice and choose the best answer:\nWhen does the market open?", notice: "LOCAL MARKET DAY\nThe ethnic market opens every Sunday morning in the village. Visitors can buy handicrafts, vegetables and speciality food.\nTip: Try the traditional food and listen to the folk songs.", opts: ["A. every Friday evening", "B. every Sunday morning", "C. every Monday afternoon"], ans: 1, exp: "Thông báo ghi: 'The ethnic market opens every Sunday morning in the village.'" },
+          { q: "15. Read the notice and choose the best answer:\nWhy are students asked to donate books?", notice: "BOOK DONATION DAY\nStudents are encouraged to donate old books to the school library. The donation will help children in remote areas.\nPlease note: Books must be clean and in good condition.", opts: ["A. to help children in remote areas", "B. to sell them for money", "C. to decorate the classroom"], ans: 0, exp: "Mục đích quyên góp sách: 'The donation will help children in remote areas.'" }
+        ]
+      },
+      {
+        name: "V. ORDERING & DIALOGUE (7 câu) – Sắp xếp câu và Hoàn thành hội thoại",
+        questions: [
+          { q: "16. Put the sentences in the correct order:\na. The H'Mong people hold a market every Sunday.\nb. Villagers sell livestock, vegetables and handicrafts there.\nc. The market is a unique cultural place.\nd. Visitors enjoy the colourful costumes and the folk music.", opts: ["A. c - a - b - d", "B. a - d - b - c", "C. c - d - a - b", "D. a - b - d - c"], ans: 3, exp: "Giới thiệu phiên chợ Chủ nhật (a) → Hàng hóa bày bán (b) → Du khách thích trang phục & nhạc dân tộc (d) → Đánh giá nét văn hóa độc đáo (c)." },
+          { q: "17. Put the sentences in the correct order:\na. We will organize a book donation day for children.\nb. Thank you for your help!\nc. Please come to the community centre this Saturday.\nd. Bring your old books and clean clothes.", opts: ["A. b - c - d - a", "B. a - c - d - b", "C. c - d - b - a", "D. c - a - b - d"], ans: 1, exp: "Thông báo sự kiện quyên góp (a) → Địa điểm thời gian (c) → Đồ cần mang (d) → Lời cảm ơn (b)." },
+          { q: "18. Put the sentences in the correct order:\na. Their costumes have traditional patterns.\nb. Many visitors take photos of the girls.\nc. The costumes show the culture of the group.\nd. The H'Mong girls wear colourful costumes at festivals.", opts: ["A. b - a - c - d", "B. b - c - d - a", "C. a - b - d - c", "D. d - a - c - b"], ans: 3, exp: "Các cô gái H'Mông mặc trang phục sặc sỡ (d) → Hoa văn truyền thống (a) → Thể hiện bản sắc văn hóa (c) → Du khách chụp ảnh (b)." },
+          { q: "19. Put the sentences in the correct order:\na. The festival enriched our cultural life.\nb. The audience admired their performance.\nc. Last week, our school held a folk music festival.\nd. Students performed traditional songs with the guitar.", opts: ["A. c - b - a - d", "B. a - c - b - d", "C. c - d - b - a", "D. c - a - b - d"], ans: 2, exp: "Tuần trước trường tổ chức lễ hội âm nhạc dân gian (c) → Học sinh biểu diễn (d) → Khán giả tán thưởng (b) → Ý nghĩa lễ hội (a)." },
+          { q: "20. A: Do you enjoy listening to folk music?\nB: ________", opts: ["A. No, I prefer to watch the sea.", "B. Yes, I usually go to the bank.", "C. Yes, I enjoy listening to it very much."], ans: 2, exp: "Trả lời trực tiếp câu hỏi có thích nhạc dân gian không → 'Yes, I enjoy listening to it very much.'" },
+          { q: "21. A: Where do you usually spend your weekend?\nB: ________", opts: ["A. I usually spend it at the resort with my family.", "B. I usually spend it in the supermarket.", "C. I usually spend it in the canal."], ans: 0, exp: "Hỏi địa điểm nghỉ cuối tuần → 'I usually spend it at the resort with my family.'" },
+          { q: "22. A: Is the study room open today?\nB: ________", opts: ["A. No, it is a famous resort.", "B. Yes, I usually go to the market.", "C. Yes, it opens from 7 a.m. to 5 p.m."], ans: 2, exp: "Hỏi phòng tự học hôm nay có mở cửa không → 'Yes, it opens from 7 a.m. to 5 p.m.'" }
+        ]
+      },
+      {
+        name: "VI. VOCABULARY & GRAMMAR (20 câu) – Từ vựng và Ngữ pháp",
+        questions: [
+          { q: "23. This film is ________ than the last one.", opts: ["A. interestinger", "B. the most interesting", "C. more interesting", "D. interestingest"], ans: 2, exp: "So sánh hơn với tính từ dài 'interesting' → more interesting." },
+          { q: "24. The train is ________ than the bus.", opts: ["A. convenient", "B. more convenient", "C. convenienter", "D. the most convenient"], ans: 1, exp: "So sánh hơn với tính từ dài 'convenient' → more convenient." },
+          { q: "25. Sam drives ________ than Tom.", opts: ["A. most carefully", "B. carefullier", "C. carefuller", "D. more carefully"], ans: 3, exp: "So sánh hơn với trạng từ dài 'carefully' → more carefully." },
+          { q: "26. He has ________ friends than me.", opts: ["A. many", "B. the most", "C. more", "D. much"], ans: 2, exp: "Dạng so sánh hơn của 'many' là 'more'." },
+          { q: "27. I got up ________ than usual this morning.", opts: ["A. the earliest", "B. earlier", "C. earliest", "D. more early"], ans: 1, exp: "So sánh hơn với trạng từ 'early' → earlier." },
+          { q: "28. It rains heavily, ________ we stay at home.", opts: ["A. and", "B. or", "C. but", "D. so"], ans: 3, exp: "so: vì vậy (chỉ kết quả)." },
+          { q: "29. Would you like tea ________ coffee?", opts: ["A. or", "B. and", "C. but", "D. so"], ans: 0, exp: "or: hay là (dùng trong câu hỏi lựa chọn)." },
+          { q: "30. I don't like him, ________ he was a bully in the past.", opts: ["A. nor", "B. or", "C. so", "D. for"], ans: 3, exp: "Liên từ 'for' (bởi vì) nối hai mệnh đề giải thích nguyên nhân." },
+          { q: "31. She likes tea ________ coffee.", opts: ["A. but", "B. and", "C. or", "D. yet"], ans: 1, exp: "and: và (bổ sung thông tin tương đồng)." },
+          { q: "32. Lucy tried hard; ________, she couldn't pass the exam.", opts: ["A. therefore", "B. however", "C. moreover", "D. otherwise"], ans: 1, exp: "however: tuy nhiên (chỉ sự tương phản giữa 2 mệnh đề)." },
+          { q: "33. The bus was crowded; ________, I had to stand all the way.", opts: ["A. however", "B. therefore", "C. otherwise", "D. nevertheless"], ans: 1, exp: "therefore: do đó, vì vậy (chỉ kết quả)." },
+          { q: "34. Hurry up; ________, you will be late.", opts: ["A. moreover", "B. therefore", "C. however", "D. otherwise"], ans: 3, exp: "otherwise: nếu không thì (cảnh báo hậu quả)." },
+          { q: "35. Mai is clever; ________, she is also very kind.", opts: ["A. therefore", "B. moreover", "C. however", "D. otherwise"], ans: 1, exp: "moreover: hơn nữa, ngoài ra (bổ sung ý tích cực)." },
+          { q: "36. ________ do you go to school every day? – By bike.", opts: ["A. What", "B. How", "C. When", "D. Where"], ans: 1, exp: "How: bằng phương tiện gì / như thế nào." },
+          { q: "37. ________ do you usually have lunch? – At the school canteen.", opts: ["A. Why", "B. Where", "C. When", "D. Who"], ans: 1, exp: "Where: ở đâu (hỏi địa điểm)." },
+          { q: "38. ________ is your birthday? – It's in March.", opts: ["A. Where", "B. What", "C. When", "D. Who"], ans: 2, exp: "When: khi nào (hỏi thời gian)." },
+          { q: "39. ________ do you leave the party early? – Because I feel tired.", opts: ["A. When", "B. How", "C. Why", "D. Where"], ans: 2, exp: "Why: tại sao (hỏi lý do)." },
+          { q: "40. ________ students are there in your class?", opts: ["A. How long", "B. How much", "C. How often", "D. How many"], ans: 3, exp: "How many + danh từ đếm được số nhiều (students): có bao nhiêu." },
+          { q: "41. She has ________ friends in the city, so she feels lonely.", opts: ["A. little", "B. a few", "C. a little", "D. few"], ans: 3, exp: "few + danh từ đếm được số nhiều: rất ít, hầu như không có (mang nghĩa tiêu cực nên thấy cô đơn)." },
+          { q: "42. We have ________ time, so let's hurry.", opts: ["A. a little", "B. few", "C. little", "D. a few"], ans: 2, exp: "little + danh từ không đếm được (time): rất ít thời gian nên phải nhanh lên." }
+        ]
+      },
+      {
+        name: "VII. VERB FORMS, WORD FORMS & SENTENCE TRANSFORMATION (4 câu)",
+        questions: [
+          { q: "43. Choose the correct verb form: If he ________ (not/hurry), he will miss the train.", opts: ["A. doesn't hurry", "B. won't hurry", "C. didn't hurry", "D. don't hurry"], ans: 0, exp: "Câu điều kiện loại 1 với chủ ngữ ngôi thứ 3 số ít 'he' ở mệnh đề If → doesn't hurry." },
+          { q: "44. Choose the correct word form: The ________ of traditional music is important. (REVIVE)", opts: ["A. revive", "B. revived", "C. revival", "D. reviving"], ans: 2, exp: "Sau mạo từ 'The' cần danh từ → revival (sự hồi sinh / khôi phục)." },
+          { q: "45. Choose the sentence that has the same meaning as: 'He studied hard, but he failed the test.'", opts: ["A. He studied hard; however, he failed the test.", "B. He studied hard; therefore, he failed the test.", "C. He studied hard; moreover, he failed the test.", "D. He studied hard; otherwise, he failed the test."], ans: 0, exp: "but = ; however, (tuy nhiên)." },
+          { q: "46. Choose the sentence that has the same meaning as: 'There are few students in the classroom.'", opts: ["A. There are many students in the classroom.", "B. There aren't many students in the classroom.", "C. There isn't much students in the classroom.", "D. There are a lot of students in the classroom."], ans: 1, exp: "few students (ít học sinh) = aren't many students (không có nhiều học sinh)." }
+        ]
+      },
+      {
+        name: "VIII. READING (4 câu) – Đọc đoạn văn và chọn đáp án đúng",
+        passage: "<strong>The H'Mong market</strong><br>The H'Mong people live in the mountainous areas of northern Viet Nam. Their local market takes place once a week on Sunday. Early in the morning, people walk for hours to reach the market. They bring livestock, rice and handicrafts to sell. Women wear colourful costumes with traditional patterns, and many visitors take photos of them. The market is a unique cultural place where people can gather, talk and enjoy the folk songs together.",
+        questions: [
+          { q: "47. Where do the H'Mong people live?", opts: ["A. on a small island", "B. in the big cities", "C. in the mountainous areas of northern Viet Nam", "D. in the Mekong Delta"], ans: 2, exp: "Câu đầu tiên: 'The H'Mong people live in the mountainous areas of northern Viet Nam.'" },
+          { q: "48. When does the local market take place?", opts: ["A. once a week on Sunday", "B. on Monday mornings", "C. once a month in summer", "D. every day in the evening"], ans: 0, exp: "Trong bài: 'Their local market takes place once a week on Sunday.'" },
+          { q: "49. What do people bring to sell at the market?", opts: ["A. fresh fish only", "B. cars and computers", "C. books and toys", "D. livestock, rice and handicrafts"], ans: 3, exp: "Trong bài: 'They bring livestock, rice and handicrafts to sell.'" },
+          { q: "50. What do many visitors do?", opts: ["A. swim in the river", "B. take photos of the women", "C. buy new cars", "D. sleep in the market"], ans: 1, exp: "Trong bài: '...and many visitors take photos of them.'" }
+        ]
+      }
+    ]
+  },
+
+  // ==================== ĐỀ 5 ====================
+  {
+    id: 5,
+    title: "Đề số 5",
+    subtitle: "Trọng tâm Unit 5 & 6: Customs, Traditions & Lifestyle",
+    audioFile: "de5.wav",
+    audioTitle: "Exercise 5: Our customs and traditions (Nghe và chọn đáp án đúng A, B hoặc C. Mỗi đoạn nghe 2 lần)",
+    transcript: "Speaker: Tet is the most important holiday for Vietnamese families. Before Tet, we clean the house and decorate it with a bamboo pole and lanterns. On New Year's Eve, my family has a family reunion dinner and we make banh chung. We also watch the lion dance at the communal house. Children receive lucky money from their grandparents.",
+    writingPrompt: "Write a paragraph (50–60 words) about a Vietnamese festival or tradition (or a healthy lifestyle).\n• Which festival or tradition is it? When and where does it take place?\n• What do people do to celebrate it?\n• Why is it important to you?",
+    writingSample: "Tet is the most important festival in Viet Nam. It usually takes place in January or February. Before Tet, people clean and decorate their houses. During the festival, families prepare special food, visit relatives and give lucky money to children. I love Tet because it brings my family together and gives everyone a happy beginning.",
+    sections: [
+      {
+        name: "I. LISTENING (5 câu)",
+        isListening: true,
+        questions: [
+          { q: "1. What do families do before Tet?", opts: ["A. clean the house and decorate it", "B. change schools", "C. go to the beach"], ans: 0, exp: "Trong bài: 'Before Tet, we clean the house and decorate it...'" },
+          { q: "2. What do families decorate the house with?", opts: ["A. electric lights only", "B. flowers and balloons only", "C. a bamboo pole and lanterns"], ans: 2, exp: "Trong bài: '...decorate it with a bamboo pole and lanterns.'" },
+          { q: "3. What does the family have on New Year's Eve?", opts: ["A. a school test", "B. a family reunion dinner", "C. a sports match"], ans: 1, exp: "Trong bài: 'On New Year's Eve, my family has a family reunion dinner...'" },
+          { q: "4. Where do people watch the lion dance?", opts: ["A. at the communal house", "B. at the bank", "C. at the airport"], ans: 0, exp: "Trong bài: 'We also watch the lion dance at the communal house.'" },
+          { q: "5. Who gives children lucky money?", opts: ["A. their teachers", "B. their classmates", "C. their grandparents"], ans: 2, exp: "Trong bài: 'Children receive lucky money from their grandparents.'" }
+        ]
+      },
+      {
+        name: "II. PRONUNCIATION (4 câu) – Chọn từ có phần đuôi phát âm khác",
+        questions: [
+          { q: "6. Choose the word whose -ed ending is pronounced differently:", opts: ["A. listened", "B. decorated", "C. borrowed", "D. enjoyed"], ans: 1, exp: "decorated phát âm đuôi /ɪd/; listened, borrowed, enjoyed phát âm đuôi /d/." },
+          { q: "7. Choose the word whose -ed ending is pronounced differently:", opts: ["A. kissed", "B. stopped", "C. played", "D. walked"], ans: 2, exp: "played phát âm đuôi /d/; kissed, stopped, walked phát âm đuôi /t/." },
+          { q: "8. Choose the word whose -s ending is pronounced differently:", opts: ["A. caps", "B. bags", "C. cups", "D. hats"], ans: 1, exp: "bags phát âm đuôi /z/; caps, cups, hats phát âm đuôi /s/." },
+          { q: "9. Choose the word whose -s ending is pronounced differently:", opts: ["A. tickets", "B. fruits", "C. sports", "D. rings"], ans: 3, exp: "rings phát âm đuôi /z/; tickets, fruits, sports phát âm đuôi /s/." }
+        ]
+      },
+      {
+        name: "III. WORD STRESS (2 câu) – Chọn từ có trọng âm khác",
+        questions: [
+          { q: "10. Choose the word with a different stress pattern:", opts: ["A. balance", "B. puzzle", "C. outdoors", "D. fancy"], ans: 2, exp: "outdoors nhấn âm 2 (/ˌaʊtˈdɔːz/); balance, puzzle, fancy nhấn âm 1." },
+          { q: "11. Choose the word with a different stress pattern:", opts: ["A. resort", "B. crazy", "C. message", "D. bracelet"], ans: 0, exp: "resort nhấn âm 2 (/rɪˈzɔːt/); crazy, message, bracelet nhấn âm 1." }
+        ]
+      },
+      {
+        name: "IV. SIGNS & NOTICES (4 câu) – Biển báo và Thông báo",
+        questions: [
+          { q: "12. What does this sign mean?", sign: { icon: "🏮", text: "FESTIVAL LANTERNS" }, opts: ["A. Lanterns are sold for the festival.", "B. A hospital for children.", "C. A sports ground."], ans: 0, exp: "Biển báo bán đèn lồng phục vụ lễ hội (Lanterns are sold for the festival)." },
+          { q: "13. What does this sign mean?", sign: { icon: "📦👕📚", text: "DONATION BOX" }, opts: ["A. Please donate your old clothes and books here.", "B. Please buy tickets here.", "C. Please sell your old bikes here."], ans: 0, exp: "Thùng quyên góp quần áo và sách cũ (Donation box)." },
+          { q: "14. Read the notice and choose the best answer:\nWhen must the entries be sent?", notice: "TET DECORATION CONTEST\nFamilies are invited to join the contest. Decorate your house with lanterns, a bamboo pole and paper flowers.\nReminder: Entries must be sent to the community office by Friday.", opts: ["A. by Monday", "B. on Sunday morning", "C. by Friday"], ans: 2, exp: "Thông báo nhắc: 'Entries must be sent to the community office by Friday.'" },
+          { q: "15. Read the notice and choose the best answer:\nWhat are students encouraged to do?", notice: "HEALTHY LIFESTYLE WEEK\nStudents are encouraged to eat fresh food and exercise every day. Junk food is harmful to your health.\nTip: Drink plenty of water and get enough sleep.", opts: ["A. eat fresh food and exercise every day", "B. stay in bed all week", "C. eat junk food every day"], ans: 0, exp: "Thông báo khuyến khích: 'eat fresh food and exercise every day.'" }
+        ]
+      },
+      {
+        name: "V. ORDERING & DIALOGUE (7 câu) – Sắp xếp câu và Hoàn thành hội thoại",
+        questions: [
+          { q: "16. Put the sentences in the correct order:\na. On the first day, children receive lucky money.\nb. Families clean their houses and decorate them with a bamboo pole.\nc. Tet is the most important holiday in Viet Nam.\nd. On New Year's Eve, they have a family reunion dinner.", opts: ["A. a - b - d - c", "B. c - a - b - d", "C. c - d - b - a", "D. c - b - d - a"], ans: 3, exp: "Giới thiệu Tết (c) → Dọn dẹp trang trí trước Tết (b) → Bữa cơm giao thừa (d) → Mùng 1 nhận lì xì (a)." },
+          { q: "17. Put the sentences in the correct order:\na. I want to live a healthy lifestyle this year.\nb. I will eat more fresh vegetables and fruit.\nc. Unless I get enough sleep, I will feel tired.\nd. If I exercise every day, I will feel stronger.", opts: ["A. d - b - c - a", "B. a - b - d - c", "C. b - c - a - d", "D. b - a - c - d"], ans: 1, exp: "Mục tiêu sống lành mạnh (a) → Ăn nhiều rau quả (b) → Tập thể dục sẽ khỏe hơn (d) → Nếu không ngủ đủ sẽ mệt (c)." },
+          { q: "18. Put the sentences in the correct order:\na. Lanterns are a traditional decoration during Tet.\nb. Children enjoy carrying lanterns on the streets.\nc. They are often made of paper and bamboo.\nd. The lanterns bring light and happiness to families.", opts: ["A. a - c - b - d", "B. d - b - a - c", "C. c - d - a - b", "D. a - b - c - d"], ans: 0, exp: "Đèn lồng là vật trang trí truyền thống (a) → Chất liệu giấy và tre (c) → Trẻ em thích rước đèn (b) → Ý nghĩa mang lại niềm vui (d)." },
+          { q: "19. Put the sentences in the correct order:\na. We boil them for many hours.\nb. On New Year's Eve, my family cooks banh chung.\nc. We share them with our neighbours on Tet.\nd. We wrap the cakes in banana leaves.", opts: ["A. b - d - a - c", "B. c - d - a - b", "C. a - d - c - b", "D. b - c - a - d"], ans: 0, exp: "Giao thừa nấu bánh chưng (b) → Gói bằng lá dong/chuối (d) → Luộc nhiều giờ (a) → Chia sẻ với hàng xóm (c)." },
+          { q: "20. A: What is the most important festival in your family?\nB: ________", opts: ["A. The canal is near my house.", "B. Tet is the most important festival for us.", "C. I like going to the supermarket."], ans: 1, exp: "Hỏi lễ hội quan trọng nhất → 'Tet is the most important festival for us.'" },
+          { q: "21. A: What should we do if it rains tomorrow?\nB: ________", opts: ["A. If it rains, we will swim in the canal.", "B. If it rains, we will go to the mountains by bike.", "C. If it rains, we will stay at home and watch a film."], ans: 2, exp: "Nếu ngày mai trời mưa thì ở nhà xem phim là hợp lý nhất." },
+          { q: "22. A: Why are you so tired today?\nB: ________", opts: ["A. Because the market is far away.", "B. Because I am keen on painting.", "C. Because I stay up late to finish my homework."], ans: 2, exp: "Giải thích lý do hôm nay mệt mỏi → 'Because I stay up late to finish my homework.'" }
+        ]
+      },
+      {
+        name: "VI. VOCABULARY & GRAMMAR (20 câu) – Từ vựng và Ngữ pháp",
+        questions: [
+          { q: "23. ________ moon is shining brightly tonight.", opts: ["A. The", "B. A", "C. An", "D. Some"], ans: 0, exp: "Dùng mạo từ xác định 'The' trước vật thể duy nhất (The moon)." },
+          { q: "24. She is ________ honest student.", opts: ["A. the", "B. an", "C. a", "D. some"], ans: 1, exp: "Chữ 'h' trong 'honest' là âm câm, bắt đầu bằng nguyên âm /ɒ/ nên dùng 'an'." },
+          { q: "25. ________ dinner we had last night was delicious.", opts: ["A. Some", "B. The", "C. An", "D. A"], ans: 1, exp: "Bữa tối đã được xác định cụ thể ('we had last night') nên dùng 'The'." },
+          { q: "26. She has ________ umbrella in her bag.", opts: ["A. an", "B. the", "C. some", "D. a"], ans: 0, exp: "'umbrella' bắt đầu bằng nguyên âm /ʌ/ nên dùng 'an'." },
+          { q: "27. He lives in ________ house near the river.", opts: ["A. some", "B. an", "C. the", "D. a"], ans: 3, exp: "'house' bắt đầu bằng phụ âm /h/, danh từ đếm được số ít nhắc lần đầu → a." },
+          { q: "28. ________ Pacific Ocean is the largest ocean.", opts: ["A. A", "B. The", "C. Some", "D. An"], ans: 1, exp: "Dùng 'The' trước tên các đại dương (The Pacific Ocean)." },
+          { q: "29. If it rains tomorrow, we ________ at home.", opts: ["A. will stay", "B. stayed", "C. stay", "D. are staying"], ans: 0, exp: "Câu điều kiện loại 1: mệnh đề chính dùng thì tương lai đơn → will stay." },
+          { q: "30. If you study hard, you ________ pass the exam.", opts: ["A. had", "B. are", "C. will", "D. would"], ans: 2, exp: "Câu điều kiện loại 1 → will pass." },
+          { q: "31. I ________ a new phone if I have enough money.", opts: ["A. will buy", "B. bought", "C. buy", "D. would buy"], ans: 0, exp: "Câu điều kiện loại 1 → will buy." },
+          { q: "32. They ________ the new library next year.", opts: ["A. will visit", "B. visiting", "C. visit", "D. visited"], ans: 0, exp: "Dấu hiệu 'next year' (năm tới) dùng thì tương lai đơn → will visit." },
+          { q: "33. What will happen if we ________ the bus?", opts: ["A. missed", "B. will miss", "C. miss", "D. missing"], ans: 2, exp: "Trong mệnh đề 'if' của câu điều kiện loại 1 dùng thì hiện tại đơn → miss." },
+          { q: "34. We ________ on time if we leave now.", opts: ["A. be", "B. are", "C. will be", "D. were"], ans: 2, exp: "Mệnh đề chính của câu điều kiện loại 1 → will be." },
+          { q: "35. If the rain stops, we ________ the match this afternoon.", opts: ["A. played", "B. will play", "C. play", "D. are playing"], ans: 1, exp: "Câu điều kiện loại 1 chỉ khả năng có thể xảy ra chiều nay → will play." },
+          { q: "36. I'm reading ________ interesting book about Tet.", opts: ["A. an", "B. a", "C. some", "D. the"], ans: 0, exp: "'interesting' bắt đầu bằng nguyên âm /ɪ/ nên dùng 'an'." },
+          { q: "37. Mary is fond of ________ cakes for her family.", opts: ["A. baking", "B. to bake", "C. baked", "D. bake"], ans: 0, exp: "be fond of + V-ing → baking." },
+          { q: "38. Tuan is ________ student in our class.", opts: ["A. best", "B. the better", "C. the best", "D. better"], ans: 2, exp: "So sánh nhất trong phạm vi lớp học ('in our class') → the best." },
+          { q: "39. My mother is a ________ person; she always listens to others.", opts: ["A. lazy", "B. cruel", "C. kind", "D. rude"], ans: 2, exp: "kind (adj): tốt bụng, tử tế." },
+          { q: "40. She doesn't feel well, ________ she goes to school.", opts: ["A. or", "B. so", "C. nor", "D. but"], ans: 3, exp: "Hai vế đối lập nhau (không khỏe nhưng vẫn đi học) → but." },
+          { q: "41. ________ is the festival held? – It is held in February.", opts: ["A. When", "B. What", "C. Why", "D. Where"], ans: 0, exp: "Hỏi thời điểm lễ hội diễn ra → When." },
+          { q: "42. Ha will go to the gym after school if she ________ time.", opts: ["A. will have", "B. had", "C. has", "D. having"], ans: 2, exp: "Mệnh đề 'if' loại 1 với chủ ngữ 'she' ở hiện tại đơn → has." }
+        ]
+      },
+      {
+        name: "VII. VERB FORMS, WORD FORMS & SENTENCE TRANSFORMATION (3 câu)",
+        questions: [
+          { q: "43. Choose the correct verb form: It's worth ________ (visit) the old temple.", opts: ["A. visit", "B. to visit", "C. visiting", "D. visited"], ans: 2, exp: "Cấu trúc: It's worth + V-ing → visiting." },
+          { q: "44. Choose the correct word form: The ________ at the festival is joyful. (ATMOSPHERE)", opts: ["A. atmospheric", "B. atmosphere", "C. atmospherically", "D. atmospheres"], ans: 1, exp: "Sau mạo từ 'The' cần danh từ làm chủ ngữ → atmosphere (bầu không khí)." },
+          { q: "45. Choose the sentence that has the same meaning as: 'We will be late if we don't hurry.'", opts: ["A. We will be late unless we hurry.", "B. We will be late unless we don't hurry.", "C. Unless we hurry, we won't be late.", "D. If we hurry, we will be late."], ans: 0, exp: "if we don't hurry = unless we hurry." }
+        ]
+      },
+      {
+        name: "VIII. READING (5 câu) – Đọc đoạn văn và chọn từ thích hợp điền vào chỗ trống",
+        passage: "<strong>Preparing for Tet</strong><br>Tet is the biggest holiday in Viet Nam. Families begin to prepare for it a few weeks in advance. People clean their houses and buy new clothes. Many families decorate their homes with (1) ________ and a bamboo pole. On New Year's Eve, the family has a reunion dinner, and they cook banh chung together. Children receive lucky money from (2) ________ grandparents. The atmosphere of the festival is joyful, and everyone feels (3) ________ and happy. Tet is a time for families to (4) ________ together and to remember their traditions. It is one of the most (5) ________ celebrations of our culture.",
+        questions: [
+          { q: "46. Gap (1):", opts: ["A. computers", "B. lanterns", "C. bicycles", "D. sandwiches"], ans: 1, exp: "lanterns: đèn lồng (trang trí ngày Tết cùng cây nêu)." },
+          { q: "47. Gap (2):", opts: ["A. theirs", "B. there", "C. they're", "D. their"], ans: 3, exp: "Tính từ sở hữu đứng trước danh từ 'grandparents' → their." },
+          { q: "48. Gap (3):", opts: ["A. relaxing", "B. relaxed", "C. relaxation", "D. relax"], ans: 1, exp: "Tính từ đuôi -ed miêu tả cảm xúc của con người ('everyone feels...') → relaxed (thư thái, thoải mái)." },
+          { q: "49. Gap (4):", opts: ["A. reunion", "B. reunite", "C. reuniting", "D. reunited"], ans: 1, exp: "Cấu trúc: for + O + to V → to reunite (đoàn tụ)." },
+          { q: "50. Gap (5):", opts: ["A. important", "B. importantly", "C. importance", "D. import"], ans: 0, exp: "So sánh nhất với tính từ dài: the most + adj (important) + N." }
+        ]
+      }
+    ]
+  }
+];
+
+let currentTest = null;
+let userAnswers = {};
+
+function getSavedResults() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveResult(testId, data) {
+  const all = getSavedResults();
+  all[testId] = data;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+}
+
+function renderHome() {
+  const grid = document.getElementById("test-grid");
+  const saved = getSavedResults();
+  grid.innerHTML = "";
+
+  TESTS.forEach(test => {
+    const doneData = saved[test.id];
+    const card = document.createElement("div");
+    card.className = "test-card";
+
+    if (doneData) {
+      card.innerHTML = `
+        <div>
+          <span class="badge badge-done">✓ Đã hoàn thành (${doneData.score10}/10 điểm)</span>
+          <h3>${test.title}</h3>
+          <p>${test.subtitle}</p>
+        </div>
+        <button class="btn btn-view" onclick="openTest(${test.id})">Xem lại bài & Giải thích</button>
+      `;
+    } else {
+      card.innerHTML = `
+        <div>
+          <span class="badge badge-new">50 câu • Làm 1 lần</span>
+          <h3>${test.title}</h3>
+          <p>${test.subtitle}</p>
+        </div>
+        <button class="btn" onclick="openTest(${test.id})">Bắt đầu làm bài</button>
+      `;
+    }
+    grid.appendChild(card);
+  });
+}
+
+function openTest(testId) {
+  currentTest = TESTS.find(t => t.id === testId);
+  if (!currentTest) return;
+
+  const saved = getSavedResults()[testId];
+  userAnswers = saved ? { ...saved.answers } : {};
+
+  document.getElementById("home-view").classList.add("hidden");
+  document.getElementById("quiz-view").classList.remove("hidden");
+  document.getElementById("active-test-title").innerText = currentTest.title;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  renderQuizBody(Boolean(saved), saved);
+}
+
+function renderQuizBody(isSubmitted, savedData) {
+  const container = document.getElementById("quiz-content");
+  const submitArea = document.getElementById("submit-area");
+  const resultBanner = document.getElementById("result-banner");
+  const progressPill = document.getElementById("progress-pill");
+
+  container.innerHTML = "";
+  let globalIndex = 0;
+
+  currentTest.sections.forEach(sec => {
+    const secHeader = document.createElement("div");
+    secHeader.className = "section-header";
+    secHeader.innerText = sec.name;
+    container.appendChild(secHeader);
+
+    if (sec.isListening) {
+      const audioBox = document.createElement("div");
+      audioBox.className = "audio-panel";
+      audioBox.innerHTML = `
+        <div style="font-weight:700; color:#1e3a8a; font-size:0.93rem;">🎧 ${currentTest.audioTitle}</div>
+        <audio controls preload="metadata">
+          <source src="${currentTest.audioFile}" type="audio/wav">
+          Trình duyệt của bạn không hỗ trợ phát âm thanh.
+        </audio>
+        ${isSubmitted ? `
+          <details open style="margin-top:10px; background:#fff; padding:10px; border-radius:8px; border:1px solid #bfdbfe;">
+            <summary style="font-weight:700; cursor:pointer; color:#1d4ed8;">📜 Transcript (Lời thoại bài nghe)</summary>
+            <div style="margin-top:6px; font-size:0.9rem; white-space:pre-line; color:#334155;">${currentTest.transcript}</div>
+          </details>
+        ` : ""}
+      `;
+      container.appendChild(audioBox);
+    }
+
+    if (sec.passage) {
+      const pBox = document.createElement("div");
+      pBox.className = "passage-box";
+      pBox.innerHTML = sec.passage;
+      container.appendChild(pBox);
+    }
+
+    sec.questions.forEach(item => {
+      const qIdx = globalIndex++;
+      const chosen = userAnswers[qIdx];
+      const isCorrect = isSubmitted && chosen === item.ans;
+
+      const card = document.createElement("div");
+      card.className = "q-card" + (isSubmitted ? (isCorrect ? " correct" : " incorrect") : "");
+      card.id = `q-card-${qIdx}`;
+
+      let extraHtml = "";
+      if (item.sign) {
+        extraHtml = `<div class="sign-visual"><span class="sign-emoji">${item.sign.icon}</span><span>${item.sign.text}</span></div>`;
+      }
+      if (item.notice) {
+        extraHtml = `<div class="notice-box" style="white-space:pre-line;">${item.notice}</div>`;
+      }
+
+      const optsHtml = item.opts.map((optText, oIdx) => {
+        let optClass = "option-label";
+        if (isSubmitted) {
+          if (oIdx === item.ans) optClass += " opt-right";
+          else if (chosen === oIdx && chosen !== item.ans) optClass += " opt-wrong";
+        }
+        return `
+          <label class="${optClass}">
+            <input type="radio" name="q_${qIdx}" value="${oIdx}"
+              ${chosen === oIdx ? "checked" : ""}
+              ${isSubmitted ? "disabled" : ""}
+              onchange="selectOption(${qIdx}, ${oIdx})" />
+            <span>${optText}</span>
+          </label>
+        `;
+      }).join("");
+
+      let expHtml = "";
+      if (isSubmitted) {
+        const statusText = chosen === undefined
+          ? `<span style="color:#b91c1c; font-weight:700;">⚠️ Chưa chọn đáp án</span> — Đáp án đúng: <strong>${item.opts[item.ans]}</strong>`
+          : isCorrect
+            ? `<span style="color:#15803d; font-weight:700;">✓ Chính xác!</span>`
+            : `<span style="color:#b91c1c; font-weight:700;">✗ Sai (Bạn chọn: ${item.opts[chosen]})</span> — Đáp án đúng: <strong>${item.opts[item.ans]}</strong>`;
+
+        expHtml = `
+          <div class="explanation">
+            <div>${statusText}</div>
+            <div style="margin-top:4px; color:#334155;">💡 <em>Giải thích:</em> ${item.exp}</div>
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="q-text">${item.q}</div>
+        ${extraHtml}
+        <div class="options">${optsHtml}</div>
+        ${expHtml}
+      `;
+      container.appendChild(card);
+    });
+  });
+
+  // Writing Section at the bottom
+  const writingCard = document.createElement("div");
+  writingCard.className = "writing-card";
+  writingCard.innerHTML = `
+    <div style="font-weight:700; color:#854d0e; margin-bottom:6px;">✍️ IX. WRITING PRACTICE (Phần luyện viết tự luận tham khảo)</div>
+    <div style="font-size:0.92rem; white-space:pre-line; margin-bottom:8px;">${currentTest.writingPrompt}</div>
+    ${isSubmitted ? `
+      <div style="background:#fff; padding:10px 12px; border-radius:8px; border:1px solid #fde047; font-size:0.9rem;">
+        <strong>Bài viết mẫu gợi ý:</strong><br>${currentTest.writingSample}
+      </div>
+    ` : `<div style="font-size:0.84rem; color:#713f12;"><em>(Bài viết mẫu sẽ hiển thị sau khi bạn nộp bài trắc nghiệm)</em></div>`}
+  `;
+  container.appendChild(writingCard);
+
+  if (isSubmitted && savedData) {
+    submitArea.classList.add("hidden");
+    resultBanner.classList.remove("hidden");
+    progressPill.innerText = `Hoàn thành: ${savedData.correctCount}/50 câu`;
+    resultBanner.innerHTML = `
+      <div class="result-summary">
+        <div class="result-header">
+          <div>
+            <div style="font-size:0.85rem; color:#64748b; font-weight:600;">KẾT QUẢ BÀI LÀM (ĐÃ LƯU)</div>
+            <div style="font-size:1.2rem; font-weight:800; color:#0f172a;">${currentTest.title}</div>
+          </div>
+          <div class="score-big">${savedData.score10} / 10 điểm</div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-ok">✓ Số câu đúng: ${savedData.correctCount}/50</span>
+          <span class="stat-bad">✗ Số câu sai/bỏ trống: ${50 - savedData.correctCount}/50</span>
+          <span style="color:#475569;">🕒 Nộp lúc: ${savedData.timestamp}</span>
+        </div>
+        <div style="margin-top:10px; font-size:0.88rem; color:#334155;">
+          📸 <strong>Học sinh vui lòng chụp màn hình khung kết quả này gửi cho giáo viên.</strong> Kéo xuống dưới để xem chi tiết từng câu đúng/sai và lời giải thích.
+        </div>
+      </div>
+    `;
+  } else {
+    submitArea.classList.remove("hidden");
+    resultBanner.classList.add("hidden");
+    updateProgress();
+  }
+}
+
+function selectOption(qIdx, oIdx) {
+  userAnswers[qIdx] = oIdx;
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = Object.keys(userAnswers).length;
+  document.getElementById("progress-pill").innerText = `Đã chọn: ${count}/50`;
+}
+
+function submitTest() {
+  const answeredCount = Object.keys(userAnswers).length;
+  if (answeredCount < 50) {
+    const ok = confirm(`Bạn mới làm ${answeredCount}/50 câu. Mỗi đề chỉ được nộp 1 lần duy nhất. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`);
+    if (!ok) return;
+  } else {
+    const ok = confirm("Xác nhận nộp bài? Sau khi nộp bạn sẽ xem được đáp án chi tiết và không thể làm lại đề này.");
+    if (!ok) return;
+  }
+
+  let correctCount = 0;
+  let globalIndex = 0;
+  currentTest.sections.forEach(sec => {
+    sec.questions.forEach(item => {
+      if (userAnswers[globalIndex] === item.ans) correctCount++;
+      globalIndex++;
+    });
+  });
+
+  const score10 = (correctCount * 0.2).toFixed(1).replace(/\.0$/, "");
+  const now = new Date();
+  const timestamp = now.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) + " - " + now.toLocaleDateString("vi-VN");
+
+  const data = {
+    answers: { ...userAnswers },
+    correctCount,
+    score10,
+    timestamp
+  };
+
+  saveResult(currentTest.id, data);
+  renderQuizBody(true, data);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goHome() {
+  // Dừng file nghe nếu đang phát
+  document.querySelectorAll("audio").forEach(a => a.pause());
+  document.getElementById("quiz-view").classList.add("hidden");
+  document.getElementById("home-view").classList.remove("hidden");
+  renderHome();
+}
+
+renderHome();
+</script>
+</body>
+</html>
